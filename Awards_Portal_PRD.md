@@ -248,64 +248,71 @@ sequenceDiagram
     participant A as Awards Working Committee<br/>(Admin)
     participant N as Nomination<br/>Panellist
     participant J as Judge
+    participant P as Auditor<br/>(PwC)
 
     rect rgb(255, 244, 224)
-        Note over S,J: PHASE 1 - SETUP
-        Note over A: Log in
-        Note over A: Configure programme, categories,<br/>forms, deadlines and rules
-        Note over A: Run test submission
+        Note over S,P: PHASE 1 - SETUP
+        Note over A: Log in to the award's admin portal<br/>(one admin portal per award)
+        Note over A: Create and configure the award:<br/>categories, forms, fields, rules, deadlines
+        Note over A: Run test submission, then clear test data
         Note over A: Open submission period
     end
 
     rect rgb(234, 243, 251)
-        Note over S,J: PHASE 2 - SUBMISSION
-        A-->>S: Submission portal is open
-        Note over S: Log in (method TBC)
-        Note over S: Select award programme<br/>and category
-        Note over S: Fill in category form, upload<br/>materials and episode links
-        Note over S: Review, accept declaration<br/>and rules
+        Note over S,P: PHASE 2 - SUBMISSION
+        A-->>S: Submission is open (Submit now on microsite)
+        Note over S: No login. Click Submit now
+        Note over S: Create new application, or edit existing<br/>(verify email, pick Ref Number)
+        Note over S: Fill in category form, upload materials<br/>and episode links (save draft or duplicate if needed)
+        Note over S: Review, accept declaration and rules
         S->>A: Submit entry
-        A-->>S: Confirmation message / email
+        A-->>S: Confirmation email (submitter only)
+        Note over S: Can edit the entry until the deadline
+        Note over A: Entries appear in admin portal,<br/>downloadable to Excel
     end
 
     rect rgb(234, 247, 238)
-        Note over S,J: PHASE 3 - NOMINATION
+        Note over S,P: PHASE 3 - NOMINATION
         Note over A: Close submissions
-        A->>N: Assign categories, send login details,<br/>release submitted entries
-        Note over N: Log in, see assigned<br/>categories only
+        Note over A: Import panellist list, assign categories<br/>(several per panellist), check assignments
+        A->>N: Send unique login details,<br/>release submitted entries
+        Note over N: Log in (NDA e-sign TBC),<br/>see assigned categories only
         Note over N: Review entries and<br/>watch episodes in portal
-        Note over N: Pick top 5 per category and review<br/>selection (mechanism TBC)
+        Note over N: Pick top 5 per category and review selection<br/>(Yes/Null or rank 1-5, set by Admin)
         N->>A: Submit nominations
-        A-->>N: Confirmation message / email
-        loop While any votes are outstanding
+        A-->>N: Confirmation message
+        loop While any nominations are outstanding
             Note over A: Monitor nomination progress
-            A-->>N: Send reminder
+            A-->>N: Send reminder (manual now, automated TBC)
         end
+        Note over A: Consolidate votes into shortlist<br/>(tie rules TBC)
+        Note over P: Verify nomination results<br/>(PV, PP and MSA only)
     end
 
     rect rgb(243, 234, 249)
-        Note over S,J: PHASE 4 - JUDGING
-        A->>J: Assign categories, send login details,<br/>release shortlisted entries
-        Note over J: Log in, see assigned<br/>categories only
+        Note over S,P: PHASE 4 - JUDGING
+        A->>J: Send unique login details,<br/>release top 5 per category
+        Note over J: Log in (NDA e-sign TBC),<br/>see assigned categories only
         Note over J: Review shortlisted entries,<br/>episodes and performance reel
-        Note over J: Score each criterion and add comments<br/>(draft save is P1)
+        Note over J: Score each nominee, total out of 100<br/>(criteria TBC), add comments. Own scores only
         J->>A: Submit scores
-        A-->>J: Confirmation message / email
+        A-->>J: Confirmation message
         loop While any scores are outstanding
             Note over A: Monitor judging progress
-            A-->>J: Send reminder
+            A-->>J: Send reminder (manual now, automated TBC)
         end
+        Note over A: System auto-ranks per category.<br/>Admin sees individual and consolidated results
     end
 
     rect rgb(255, 244, 224)
-        Note over S,J: PHASE 5 - RESULTS AND CLOSE-OUT
-        Note over A: Consolidate scores and rankings
-        Note over A: Confirm final results,<br/>resolve ties (rules TBC)
-        Note over A: Delete personal data (PDPA),<br/>keep configuration for next cycle
+        Note over S,P: PHASE 5 - RESULTS AND CLOSE-OUT
+        A->>P: Give auditor login to admin portal
+        Note over P: Verify results, download Excel
+        P-->>A: Final report with winners
+        Note over A: Confirm final results
+        Note over A: Delete personal data (PDPA),<br/>keep award configuration for reuse
     end
 ```
-
-*Lanes show who acts at each stage. Steps marked TBC depend on the open questions listed under Dependencies & Risks.*
 
 The user flow covers the four main stakeholders: Submitter, Admin, Nomination Panellist and Judge, from login through to submission, review, voting, judging and result consolidation.
 
