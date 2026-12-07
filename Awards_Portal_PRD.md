@@ -252,7 +252,7 @@ sequenceDiagram
 
     rect rgb(255, 244, 224)
         Note over S,P: PHASE 1 - SETUP
-        Note over A: Log in to the award's admin portal<br/>(one admin portal per award)
+        Note over A: Log in to the award's admin portal<br/>
         Note over A: Create and configure the award:<br/>categories, forms, fields, rules, deadlines
         Note over A: Run test submission, then clear test data
         Note over A: Open submission period
